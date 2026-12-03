@@ -25,6 +25,8 @@ const StackIconsRow1 = memo(() => (
 const StackIconsRow2 = memo(() => (
   <div className="flex items-center gap-12 mx-4"> 
       <TechImage src="/postgresql.svg" alt="PostgreSQL" />
+      <TechText label="Bruno" />
+      <TechText label="JIRA" />
       <TechText label="Katalon" />
       <TechText label="Playwright" />
       <TechImage src="/mongo.png" alt="MongoDB" />

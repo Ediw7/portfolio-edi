@@ -4,7 +4,68 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ChevronDown, Briefcase } from "lucide-react";
 
-const experiences = [
+type ExperienceRole = {
+  title: string;
+  period: string;
+  points: string[];
+};
+
+type ExperienceItem = {
+  id: number;
+  company: string;
+  logo: string;
+  role: string;
+  type?: string;
+  period: string;
+  points?: string[];
+  roles?: ExperienceRole[];
+  tech: string[];
+};
+
+const experiences: ExperienceItem[] = [
+  {
+    id: 103,
+    company: "Indivara Group",
+    logo: "/indivara.webp",
+    role: "Java Backend Developer",
+    type: "Internship",
+    period: "Sep 2026 - Nov 2026 · 3 mos",
+    roles: [
+      {
+        title: "Resource Management Tool (Indivara RMS)",
+        period: "PMO Project Assignment",
+        points: [
+          "Developed and fixed RESTful APIs using Java and Spring Boot with PostgreSQL.",
+          "Implemented multi-tenant company isolation, role-based access control (RBAC), validation, and bug fixes tracked via JIRA and Git.",
+          "Built and maintained unit/integration tests using JUnit 5, Mockito, and MockMvc, as well as API endpoint verification with Bruno."
+        ]
+      },
+      {
+        title: "Parallel Track (Process Navigator)",
+        period: "PMO Project Assignment",
+        points: [
+          "Built core SPA views and Admin CMS modules in React & TypeScript, including accessible delivery-process matrix grids, task detail & phase editors, dynamic CSS-variable theming, and role-protected routes."
+        ]
+      }
+    ],
+    tech: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Bruno", "JIRA", "JUnit 5", "Mockito"]
+  },
+  {
+    id: 102,
+    company: "Indivara Group",
+    logo: "/indivara.webp", 
+    role: "Java Development Trainee",
+    type: "Bootcamp",
+    period: "May 2026 - Aug 2026 · 4 mos",
+    points: [
+      "System Design: Designed Functional and Technical Specification Documents (FSD/TSD) and modeled business workflows using BPMN.",
+      "Backend & Database Development: Built backend services using Java and Spring Boot, and designed relational databases using PostgreSQL.",
+      "Frontend Integration: Integrated REST APIs with a frontend interface using React.js.",
+      "Quality Assurance (QA): Executed comprehensive QA processes, including creating test cases, performing Manual and Automation Testing, and conducting Unit Testing with JUnit.",
+      "Team Collaboration & DevOps: Collaborated on a group Mini Project by implementing CI/CD pipelines, utilizing GitLab for version control, and managing tasks through JIRA."
+    ],
+    tech: ["Java", "Spring Boot", "React.js", "PostgreSQL", "Bruno", "JIRA", "JUnit", "GitLab", "BPMN"]
+  },
   {
     id: 101,
     company: "Mitra Transformasi Digital",
@@ -17,20 +78,6 @@ const experiences = [
       "Improved invoicing workflows and supported business process efficiency."
     ],
     tech: ["Odoo", "React.js", "ERP"]
-  },
-  {
-    id: 102,
-    company: "Indivara Group",
-    logo: "/indivara.webp", 
-    role: "Java Developer Training (JDT) Bootcamp",
-    period: "2024",
-    points: [
-      "Participated in full-stack software development training (design, development, testing, deployment).",
-      "Designed system specifications, modeled business flows, and built PostgreSQL database architectures.",
-      "Developed backend using Java/Spring Boot, and integrated REST APIs with React.js frontend.",
-      "Executed QA processes including Automation Testing and Unit Testing using JUnit."
-    ],
-    tech: ["Java", "Spring Boot", "React.js", "PostgreSQL", "QA"]
   },
   {
     id: 1,
@@ -174,8 +221,13 @@ export default function Experience() {
                 }`}></span>
 
                 {/* Period label */}
-                <div className="absolute top-0 left-8 md:left-16 text-xs font-mono font-bold text-black/40 dark:text-white/40 uppercase tracking-widest mb-2">
-                   {exp.period}
+                <div className="absolute top-0 left-8 md:left-16 flex items-center gap-2 text-xs font-mono font-bold text-black/40 dark:text-white/40 uppercase tracking-widest mb-2">
+                   <span>{exp.period}</span>
+                   {exp.type && (
+                     <span className="px-2 py-0.5 rounded-full text-[10px] border border-red-600/30 text-red-600 dark:text-red-400 bg-red-600/5">
+                       {exp.type}
+                     </span>
+                   )}
                 </div>
 
                 {/* Experience Card Button */}

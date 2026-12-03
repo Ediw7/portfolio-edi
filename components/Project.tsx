@@ -7,6 +7,18 @@ import Image from "next/image";
 export default function Projects() {
   const projects = [
     {
+      title: "Indivara RMS",
+      tech: ["Spring Boot", "React", "PostgreSQL", "Bruno", "JIRA"],
+      desc: "Resource Management Inteleq web platform replacing manual spreadsheets for HR and PMO teams with multi-tenant isolation, RBAC, request approval workflows, automated scheduling, and audit trails.",
+      image: "/indivara_RMS.png"
+    },
+    {
+      title: "Indivara Parallel",
+      tech: ["React", "TypeScript", "Spring Boot", "Bruno", "JIRA"],
+      desc: "Process Navigator SPA and Admin CMS for Indivara PMO featuring interactive SDLC delivery-process matrix grids, task detail & phase editors, role-protected routes, and dynamic CSS-variable theming.",
+      image: "/indivara_Parallel.png"
+    },
+    {
       title: "Agenin",
       tech: ["Spring Boot", "React.js", "PostgreSQL", "Docker"],
       desc: "Agenin is a modern, lightweight web application designed for seamless performance and optimal user experience.",
@@ -124,19 +136,15 @@ export default function Projects() {
   );
 }
 
-function ProjectCard({ title, tech, desc, image, link }: any) {
-  return (
-    <motion.a
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      whileHover={{ y: -8 }}
-      className="group flex flex-col w-full h-full rounded-3xl overflow-hidden transition-all duration-500
+function ProjectCard({ title, tech, desc, image, link }: { title: string; tech: string[]; desc: string; image: string; link?: string }) {
+  const cardClassName = `group flex flex-col w-full h-full rounded-3xl overflow-hidden transition-all duration-500
                  bg-white dark:bg-black
                  border border-black/5 dark:border-white/5
                  hover:border-black dark:hover:border-white
-                 hover:shadow-2xl"
-    >
+                 hover:shadow-2xl`;
+
+  const cardBody = (
+    <>
       <div className="relative h-64 w-full bg-black/5 dark:bg-white/5 overflow-hidden border-b border-black/5 dark:border-white/5">
         <Image
           src={image}
@@ -144,12 +152,14 @@ function ProjectCard({ title, tech, desc, image, link }: any) {
           fill
           className="object-cover transition-all duration-700 scale-100 group-hover:scale-110"
         />
-        <div className="absolute top-4 right-4 bg-white dark:bg-black p-3 rounded-full border border-black/10 dark:border-white/10 
-                        opacity-100 md:opacity-0 md:translate-y-2 
-                        md:group-hover:opacity-100 md:group-hover:translate-y-0 
-                        transition-all duration-500 z-10 shadow-lg">
-          <ArrowUpRight className="w-4 h-4 text-black dark:text-white" />
-        </div>
+        {link && (
+          <div className="absolute top-4 right-4 bg-white dark:bg-black p-3 rounded-full border border-black/10 dark:border-white/10 
+                          opacity-100 md:opacity-0 md:translate-y-2 
+                          md:group-hover:opacity-100 md:group-hover:translate-y-0 
+                          transition-all duration-500 z-10 shadow-lg">
+            <ArrowUpRight className="w-4 h-4 text-black dark:text-white" />
+          </div>
+        )}
       </div>
 
       <div className="p-8 flex flex-col flex-grow text-black dark:text-white">
@@ -176,6 +186,29 @@ function ProjectCard({ title, tech, desc, image, link }: any) {
           ))}
         </div>
       </div>
-    </motion.a>
+    </>
+  );
+
+  if (link) {
+    return (
+      <motion.a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        whileHover={{ y: -8 }}
+        className={cardClassName}
+      >
+        {cardBody}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.div
+      whileHover={{ y: -8 }}
+      className={cardClassName}
+    >
+      {cardBody}
+    </motion.div>
   );
 }
